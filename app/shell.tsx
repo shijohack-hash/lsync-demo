@@ -1,0 +1,21 @@
+"use client";
+import Link from "next/link";
+import {useEffect,useState} from "react";
+import {themes,useStore} from "@/lib/store";
+export default function Shell({children}:{children:React.ReactNode}){
+ const [ready,setReady]=useState(false);
+ const {config,cart}=useStore();
+ useEffect(()=>{Promise.resolve(useStore.persist.rehydrate()).then(()=>setReady(true))},[]);
+ if(!ready)return <p className="wrap">Loading…</p>;
+ const xmas=config.theme.includes("Christmas");
+ return <div className={"min-h-screen "+(config.theme==="Sneaker"?"dark-shop":"")} style={{"--p":themes[config.theme]} as React.CSSProperties}>
+  <p className="text-center text-sm text-white p-2" style={{background:"var(--p)"}}>{xmas?"Use XMAS10 for 10% off":"Use STYLE20 for 20% off"}</p>
+  <nav className="wrap flex justify-between items-center"><Link href="/" className="text-xl font-serif">{config.name}</Link>
+   <span className="flex gap-4"><Link href="/">Shop</Link><Link href="/checkout">Bag ({cart.reduce((a,l)=>a+l.qty,0)})</Link></span></nav>
+  {xmas&&config.snow&&<div aria-hidden className="pointer-events-none fixed inset-0 overflow-hidden motion-reduce:hidden">
+   <style>{"@keyframes f{to{transform:translateY(105vh)}}"}</style>
+   {Array.from({length:20},(_,i)=><span key={i} className="absolute -top-4 text-sky-300" style={{left:`${i*5}%`,animation:`f ${8+i%7}s linear ${i%9}s infinite`}}>•</span>)}</div>}
+  {children}
+  <footer className="wrap text-sm text-neutral-500">{config.name}. {config.tagline}</footer>
+  <a className="btn fixed bottom-4 right-4" href={`https://wa.me/${config.whatsapp}`} target="_blank">WhatsApp</a>
+ </div>}
