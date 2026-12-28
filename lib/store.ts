@@ -31,4 +31,4 @@ export const useStore=create<typeof initial&{set:(p:Partial<typeof initial>)=>vo
   if(have>=stock)return s;
   const hit=s.cart.some(l=>l.id===id&&l.size===size);
   return {cart:hit?s.cart.map(l=>l.id===id&&l.size===size?{...l,qty:l.qty+1}:l):[...s.cart,{id,size,qty:1}]};})
-}),{name:"lsync",skipHydration:true}));
+}),{name:"lsync"}));
