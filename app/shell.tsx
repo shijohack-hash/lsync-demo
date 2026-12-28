@@ -14,7 +14,7 @@ export default function Shell({children}:{children:React.ReactNode}){
    <span className="flex gap-4"><Link href="/">Shop</Link><Link href="/checkout">Bag ({cart.reduce((a,l)=>a+l.qty,0)})</Link></span></nav>
   {xmas&&config.snow&&<div aria-hidden className="pointer-events-none fixed inset-0 overflow-hidden motion-reduce:hidden">
    <style>{"@keyframes f{to{transform:translateY(105vh)}}"}</style>
-   {Array.from({length:20},(_,i)=><span key={i} className="absolute -top-4 text-sky-300" style={{left:`${i*5}%`,animation:`f ${8+i%7}s linear ${i%9}s infinite`}}>•</span>)}</div>}
+   {Array.from({length:90},(_,i)=><span key={i} className="absolute -top-6" style={{left:`${(i*37)%100}%`,fontSize:8+i%5*4,color:"#dbeafe",textShadow:"0 0 3px #64748b",animation:`f ${7+i%8}s linear -${i%15}s infinite`}}>{i%3?"•":"❄"}</span>)}</div>}
   {children}
   <footer className="wrap text-sm text-neutral-500">{config.name}. {config.tagline}</footer>
   <a className="btn fixed bottom-4 right-4" href={`https://wa.me/${config.whatsapp}`} target="_blank">WhatsApp</a>
